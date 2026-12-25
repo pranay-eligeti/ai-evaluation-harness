@@ -49,6 +49,8 @@ and matched case diffs are still shown, but aggregate deltas are unavailable whe
 exact populations differ. Set `exact_population = false` in the comparison TOML
 to aggregate the matched intersection only. Both reports' full case counts,
 matched count, additions/removals and the aggregation semantics are explicit.
+Reports from custom evaluators (types absent from the registry) are compared on the recorded type, kind, params and threshold. Declare every setting that changes scores in params, and pass compare only reports whose configuration lists the evaluators that ran.
+
 Matched scored-case coverage must agree; skipped/error results never become zero.
 Undefined mean/pass-rate values remain `null` and cannot satisfy a gate.
 

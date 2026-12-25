@@ -190,15 +190,20 @@ class EvaluationCase(BaseModel):
     def document_text_by_id(self) -> dict[str, str]:
         """Map of ``doc_id`` to text, restricted to documents that have text.
 
-        When the same ``doc_id`` appears more than once, the first occurrence
-        wins -- consistent with the retrieval metrics, which keep the highest
-        (earliest) rank for a duplicated id.
+        Several chunks may share a ``doc_id``. All of their distinct texts are
+        joined in rank order, so grounding sees everything that was retrieved.
+        Retrieval metrics are unaffected: they rank each id once.
         """
-        texts: dict[str, str] = {}
+        chunks: dict[str, list[str]] = {}
         for document in self.retrieved_documents:
-            if document.text is not None and document.doc_id not in texts:
-                texts[document.doc_id] = document.text
-        return texts
+            if document.text is None:
+                continue
+            seen = chunks.setdefault(document.doc_id, [])
+            if document.text not in seen:
+                seen.append(document.text)
+        return {
+            doc_id: "\n\n".join(text for text in texts if text) for doc_id, texts in chunks.items()
+        }
 
 
 class EvaluationDataset(BaseModel):

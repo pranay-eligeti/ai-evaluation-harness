@@ -74,7 +74,7 @@ Unit, integration, and subprocess CLI tests exercise the real synthetic dataset.
 
 ## Quality gates and extensions
 
-TOML `[[evaluators]]` entries specify `type`, `params`, and optional `min_case_score`. `[[gates]]` reference the evaluator instance name and configure minimum mean/pass rate/scored count and maximum skipped/error count. Scores and thresholds must be finite within [0,1]. Per-case verdicts are distinct from aggregate suite gates. Any execution error makes the suite an error even without gates.
+TOML `[[evaluators]]` entries specify `type`, `params`, and optional `min_case_score`. `[[gates]]` reference the evaluator instance name and configure minimum mean/pass rate/scored count and maximum skipped/error count, plus an optional `min_coverage`: the share of all cases that must receive a score (see [CI gates](docs/CI_GATES.md)). Scores and thresholds must be finite within [0,1]. Per-case verdicts are distinct from aggregate suite gates. Any execution error makes the suite an error even without gates.
 
 Implement the `Evaluator` protocol or subclass `BaseEvaluator`; programmatic callers can pass instances to `run_suite`. Register new types for configuration/CLI use. Implement `JudgeProvider.complete` for additional provider adapters. `judge_responses` in TOML points to a scripted JSON fixture relative to the config file.
 

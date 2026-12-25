@@ -38,6 +38,15 @@ class QualityGate(ConfigModel):
     min_scored_count: Count = 1
     max_skipped_count: Count | None = None
     max_error_count: Count = 0
+    min_coverage: Score | None = None
+    """Lowest acceptable share of all cases that received a score."""
+
+    @model_serializer(mode="wrap")
+    def serialize_gate(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        values: dict[str, Any] = handler(self)
+        if self.min_coverage is None:
+            values.pop("min_coverage", None)
+        return values
 
 
 class SuiteConfig(ConfigModel):

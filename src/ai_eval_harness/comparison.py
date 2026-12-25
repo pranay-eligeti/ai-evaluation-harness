@@ -12,6 +12,7 @@ from ai_eval_harness.comparison_models import (
     Population,
     RegressionResult,
 )
+from ai_eval_harness.errors import UnknownEvaluatorError
 from ai_eval_harness.evaluators.registry import build_evaluator, get_specification
 from ai_eval_harness.results import EvaluationResult, EvaluatorKind
 from ai_eval_harness.runner.suite import SuiteReport, aggregate, apply_quality_gates
@@ -103,7 +104,18 @@ def signatures(report: SuiteReport) -> dict[str, Any]:
     for descriptor, config in zip(report.evaluators, report.configuration.evaluators, strict=True):
         if descriptor["type"] != config.type:
             raise ValueError("Report configuration type disagrees with evaluator")
-        spec = get_specification(config.type)
+        try:
+            spec = get_specification(config.type)
+        except UnknownEvaluatorError:
+            # A caller's own evaluator: the registry holds no defaults to check
+            # against, so compare exactly what the report recorded.
+            signatures[descriptor["name"]] = (
+                config.type,
+                descriptor["kind"],
+                config.params,
+                config.min_case_score,
+            )
+            continue
         if descriptor["kind"] != spec.kind.value:
             raise ValueError("Report evaluator kind disagrees with registry")
         expected_name = (

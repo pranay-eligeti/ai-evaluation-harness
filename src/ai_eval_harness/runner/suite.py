@@ -160,6 +160,11 @@ def apply_quality_gates(
                 failures.append(
                     f"{field}={actual}, required {'>=' if minimum else '<='}{threshold}"
                 )
+        if gate.min_coverage is not None:
+            total = values.scored_count + values.skipped_count + values.error_count
+            coverage = values.scored_count / total if total else None
+            if coverage is None or coverage < gate.min_coverage:
+                failures.append(f"coverage={coverage}, required >={gate.min_coverage}")
         gates.append(
             GateResult(
                 evaluator=gate.evaluator,

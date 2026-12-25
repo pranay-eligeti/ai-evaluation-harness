@@ -2,6 +2,12 @@
 
 Implemented milestones; the first published portfolio release is `v0.3.0`.
 
+## Unreleased
+
+- Fixed: groundedness (lexical and judge) read only the first retrieved chunk of each `doc_id`. It now reads every distinct chunk, so scores for chunked retrieval can change; regenerate baselines before comparing with 0.3.0 reports.
+- Added: optional `min_coverage` quality gate, so skipped or errored cases cannot silently lift a result.
+- Fixed: `compare` rejected reports produced with custom evaluators.
+
 ## 0.3.0
 
 - Application-neutral `capture-1` RAG artifacts and optional RAG Knowledge Assistant export integration.
