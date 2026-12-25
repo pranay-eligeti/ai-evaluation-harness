@@ -92,7 +92,7 @@
     "metric_id_unit": "source",
     "top_k": 1
   },
-  "revision": "fc5dc38acaecd82d4c8e2f1edab957e1eb22670a",
+  "revision": "52e4f549f558fc27e4f707b592de862b3c29b2f4",
   "run_id": "rag-tfidf-baseline",
   "schema_version": "capture-1",
   "system": "rag-knowledge-assistant/tfidf-extractive"

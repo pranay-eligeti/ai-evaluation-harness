@@ -31,3 +31,11 @@ Candidate edits are synthetic fault injection into captured outputs, not evidenc
 of a different RAG implementation or model. Stable generation requires the same
 corpus/dependencies; floats can differ across dependency versions, so fixtures
 are committed artifacts rather than cross-version retrieval benchmarks.
+
+## Baseline provenance
+
+The baseline was captured at RAG Knowledge Assistant commit `fc5dc38acaecd82d4c8e2f1edab957e1eb22670a`.
+On 25 December 2026 that repository's history was rewritten to correct commit
+authorship. The same commit is now `52e4f549f558fc27e4f707b592de862b3c29b2f4`: identical file tree, message and
+dates. `baseline.json` records the new ID so it resolves in the current history.
+The captured outputs were not regenerated.
